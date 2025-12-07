@@ -1,8 +1,3 @@
-// =============================================================================
-// ImGui + GLFW + GLAD – Ultimate Professional Template (2025)
-// Custom Font • Theme Switcher • V-Sync • Background Color • Clean & Modern
-// =============================================================================
-
 #define GLFW_INCLUDE_NONE
 #include <GLFW/glfw3.h>
 #include <glad/glad.h>
@@ -13,51 +8,65 @@
 #include <stdio.h>
 #include <math.h>
 
-// -----------------------------------------------------------------------------
 // CONFIG: Font & Appearance
-// -----------------------------------------------------------------------------
-static const char* FONT_PATH = "fonts/hack.ttf";   // ← change if you use another font
-static const float FONT_SIZE = 18.0f;              // base font size in pixels
+static const char* FONT_PATH = "fonts/hack.ttf";
+static const float FONT_SIZE = 18.0f;
 
-// -----------------------------------------------------------------------------
+
 // Themes
-// -----------------------------------------------------------------------------
 static void Theme_Dark()    { ImGui::StyleColorsDark(); }
 static void Theme_Light()   { ImGui::StyleColorsLight(); }
 static void Theme_Classic() { ImGui::StyleColorsClassic(); }
 
+namespace Palette
+{
+    constexpr ImVec4 AlmostBlack    = ImVec4(0.05f, 0.05f, 0.05f, 1.00f);
+    constexpr ImVec4 DarkGray       = ImVec4(0.11f, 0.11f, 0.13f, 1.00f);
+    constexpr ImVec4 MidGray        = ImVec4(0.20f, 0.20f, 0.25f, 1.00f);
+    constexpr ImVec4 LightGray      = ImVec4(0.30f, 0.30f, 0.35f, 0.50f);
+    constexpr ImVec4 Accent         = ImVec4(85/255.0f, 153/255.0f, 255/255.0f, 1.00f);
+    constexpr ImVec4 AccentDark     = ImVec4(0.06f, 0.43f, 0.78f, 1.00f);
+    constexpr ImVec4 AccentHover    = ImVec4(0.30f, 0.65f, 1.00f, 1.00f);
+    constexpr ImVec4 Text           = ImVec4(0.95f, 0.95f, 0.95f, 1.00f);
+}
+
+
 static void Theme_ProDark()
 {
-    ImGuiStyle& s = ImGui::GetStyle();
-    ImVec4* c = s.Colors;
+	using namespace Palette;
+		ImGuiStyle& s = ImGui::GetStyle();
+		ImVec4* c = s.Colors;
 
-    s.WindowRounding    = 1.0f;
-    s.FrameRounding     = 1.0f;
-    s.PopupRounding     = 1.0f;
-    s.ScrollbarRounding = 1.0f;
-    s.GrabRounding      = 1.0f;
-    s.TabRounding       = 1.0f;
+		s.WindowRounding = s.FrameRounding = s.GrabRounding = 5.0f;
+		s.ScrollbarRounding = 9.0f;
 
-    c[ImGuiCol_WindowBg]          = ImVec4(0.05f, 0.05f, 0.05f, 1.00f);
-    c[ImGuiCol_ChildBg]           = ImVec4(0.05f, 0.05f, 0.05f, 1.00f);
-    c[ImGuiCol_PopupBg]           = ImVec4(0.05f, 0.05f, 0.05f, 0.98f);
-    c[ImGuiCol_Border]            = ImVec4(0.30f, 0.30f, 0.35f, 0.50f);
-    c[ImGuiCol_FrameBg]           = ImVec4(0.20f, 0.20f, 0.25f, 1.00f);
-    c[ImGuiCol_FrameBgHovered]    = ImVec4(85/255.0f, 153/255.0f, 255/255.0f, 1.0f);
-    c[ImGuiCol_FrameBgActive]     = ImVec4(85/255.0f, 153/255.0f, 255/255.0f, 1.0f);
-    c[ImGuiCol_TitleBg]           = ImVec4(0.08f, 0.08f, 0.10f, 1.00f);
-    c[ImGuiCol_TitleBgActive]     = ImVec4(85/255.0f, 153/255.0f, 255/255.0f, 1.00f);
-    c[ImGuiCol_Button]            = ImVec4(0.26f, 0.59f, 0.98f, 0.40f);
-    c[ImGuiCol_ButtonHovered]     = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
-    c[ImGuiCol_ButtonActive]      = ImVec4(0.06f, 0.43f, 0.78f, 1.00f);
-    c[ImGuiCol_Header]            = ImVec4(0.26f, 0.59f, 0.98f, 0.31f);
-    c[ImGuiCol_HeaderHovered]     = ImVec4(0.26f, 0.59f, 0.98f, 0.80f);
-    c[ImGuiCol_HeaderActive]      = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
-    c[ImGuiCol_SliderGrab]        = ImVec4(0.24f, 0.52f, 0.88f, 1.00f);
-    c[ImGuiCol_SliderGrabActive]  = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
-    c[ImGuiCol_CheckMark]         = ImVec4(0.26f, 0.59f, 0.98f, 1.00f);
-    c[ImGuiCol_Text]              = ImVec4(0.95f, 0.95f, 0.95f, 1.00f);
+		c[ImGuiCol_WindowBg]          = AlmostBlack;
+		c[ImGuiCol_ChildBg]           = DarkGray;
+		c[ImGuiCol_PopupBg]           = ImVec4(AlmostBlack.x, AlmostBlack.y, AlmostBlack.z, 0.98f);
+		c[ImGuiCol_Border]            = LightGray;
+
+		c[ImGuiCol_FrameBg]           = MidGray;
+		c[ImGuiCol_FrameBgHovered]    = ImVec4(MidGray.x + 0.10f, MidGray.y + 0.10f, MidGray.z + 0.15f, 1.0f);
+		c[ImGuiCol_FrameBgActive]     = ImVec4(Accent.x * 0.7f, Accent.y * 0.7f, Accent.z * 0.7f, 1.0f);
+
+		c[ImGuiCol_TitleBg]           = AlmostBlack;
+		c[ImGuiCol_TitleBgActive]     = AccentDark;
+
+		c[ImGuiCol_Button]            = ImVec4(Accent.x, Accent.y, Accent.z, 0.40f);
+		c[ImGuiCol_ButtonHovered]     = Accent;
+		c[ImGuiCol_ButtonActive]      = AccentHover;
+
+		c[ImGuiCol_Header]            = ImVec4(Accent.x, Accent.y, Accent.z, 0.31f);
+		c[ImGuiCol_HeaderHovered]     = ImVec4(Accent.x, Accent.y, Accent.z, 0.80f);
+		c[ImGuiCol_HeaderActive]      = Accent;
+
+		c[ImGuiCol_SliderGrab]        = Accent;
+		c[ImGuiCol_SliderGrabActive]  = AccentHover;
+		c[ImGuiCol_CheckMark]         = Accent;
+
+		c[ImGuiCol_Text]              = Text;
 }
+
 
 struct Theme { const char* name; void(*apply)(); };
 static const Theme themes[] = {
@@ -68,16 +77,13 @@ static const Theme themes[] = {
 };
 static int current_theme = 3;  // Pro Dark by default
 
-// -----------------------------------------------------------------------------
 // Runtime settings
-// -----------------------------------------------------------------------------
 static bool show_demo = false;
 static bool vsync = true;
 static float bg_color[3] = { 0.05f, 0.05f, 0.05f };
 
-// -----------------------------------------------------------------------------
-// Load custom font (modern 2025+ way – no manual texture calls!)
-// -----------------------------------------------------------------------------
+
+// Load custom font
 static void LoadCustomFont()
 {
     ImGuiIO& io = ImGui::GetIO();
@@ -94,17 +100,13 @@ static void LoadCustomFont()
     io.Fonts->AddFontFromFileTTF(FONT_PATH, FONT_SIZE * 1.8f);
 }
 
-// -----------------------------------------------------------------------------
+
 // GLFW error callback
-// -----------------------------------------------------------------------------
 static void glfw_error(int error, const char* description)
 {
     fprintf(stderr, "GLFW Error %d: %s\n", error, description);
 }
 
-// -----------------------------------------------------------------------------
-// Main
-// -----------------------------------------------------------------------------
 int main()
 {
     glfwSetErrorCallback(glfw_error);
@@ -129,7 +131,7 @@ int main()
         return -1;
     }
 
-    // ─── ImGui setup ─────────────────────────────────────────────────────
+    // ImGui setup
     IMGUI_CHECKVERSION();
     ImGui::CreateContext();
     ImGuiIO& io = ImGui::GetIO();
@@ -145,16 +147,16 @@ int main()
     ImGui_ImplGlfw_InitForOpenGL(window, true);
     ImGui_ImplOpenGL3_Init(glsl_version);
 
-    // ─── Main loop ───────────────────────────────────────────────────────
+    // Main loop
     while (!glfwWindowShouldClose(window))
     {
         glfwPollEvents();
 
         ImGui_ImplOpenGL3_NewFrame();
-        ImGui_ImplGlfw_NewFrame();  // ← FIXED: No "NewFontFrame" — just this!
+        ImGui_ImplGlfw_NewFrame();
         ImGui::NewFrame();
 
-        // ─── Control Panel ───────────────────────────────────────────────
+        // Control Panel
         ImGui::Begin("Controls", nullptr, ImGuiWindowFlags_AlwaysAutoResize);
 
         if (ImGui::CollapsingHeader("Appearance", ImGuiTreeNodeFlags_DefaultOpen))
@@ -182,9 +184,7 @@ int main()
         if (show_demo)
             ImGui::ShowDemoWindow(&show_demo);
 
-        // ─── Your 3D/Scientific rendering goes here ───────────────────────
-
-        // ─── Final rendering ─────────────────────────────────────────────
+        // Render Star
         ImGui::Render();
         int display_w, display_h;
         glfwGetFramebufferSize(window, &display_w, &display_h);
@@ -196,7 +196,7 @@ int main()
         glfwSwapBuffers(window);
     }
 
-    // ─── Cleanup ─────────────────────────────────────────────────────────
+    // Cleanup
     ImGui_ImplOpenGL3_Shutdown();
     ImGui_ImplGlfw_Shutdown();
     ImGui::DestroyContext();
